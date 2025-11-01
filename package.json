@@ -1,22 +1,39 @@
 {
-  "name": "ordersdbsfo555",
+  "name": "wb-stocks-automation",
   "version": "1.0.0",
-  "main": "index.js",
+  "description": "WB FBO/FBS stocks monitoring and auto-switching system",
+  "main": "src/index.js",
   "scripts": {
-    "dev": "nodemon index.js",
-    "start": "node index.js"
+    "test": "node tests/run-all-tests.js",
+    "test:unit": "node tests/test-01-framework.js && node tests/test-02-utils.js && node tests/test-03-wbapi.js && node tests/test-04-settings.js && node tests/test-05-analyzer.js && node tests/test-06-fbs-switcher.js",
+    "test:integration": "node tests/test-07-integration-no-switch.js && node tests/test-08-integration-with-switch.js && node tests/test-09-system-complex.js",
+    "test:framework": "node tests/test-01-framework.js && node tests/test-10-framework-improvements.js",
+    "test:stage2": "node tests/test-12-google-sheets.js && node tests/test-13-stocks-monitor.js && node tests/test-14-config.js && node tests/test-15-health-server.js && node tests/test-16-final-stage2.js",
+    "test:watch": "nodemon --watch src --watch tests --exec npm test",
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js"
   },
-  "keywords": [],
+  "keywords": [
+    "wildberries",
+    "marketplace",
+    "automation",
+    "stocks",
+    "fbo",
+    "fbs"
+  ],
   "author": "",
   "license": "ISC",
-  "description": "",
   "dependencies": {
     "axios": "^1.7.9",
     "body-parser": "^1.20.3",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
+    "googleapis": "^128.0.0",
     "node-cron": "^3.0.3",
     "pg": "^8.13.1",
     "sequelize": "^6.37.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
   }
 }
